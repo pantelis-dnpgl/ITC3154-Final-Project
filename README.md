@@ -1,7 +1,8 @@
-# Brain Tumor MRI Classification with Deep Learning
+# Brain Tumor MRI Classification
 
 **ITC 3154 – Cognitive Computing · Final Assessment (Fall 2026)**
-Pantelis Donoupoglou (ID 290785) · Deree – The American College of Greece · Individual project
+
+Pantelis Donoupoglou (290785) · Deree
 
 This project classifies brain MRI slices into four classes (**glioma, meningioma, no tumor, pituitary**) with two deep learning models:
 
@@ -10,9 +11,8 @@ This project classifies brain MRI slices into four classes (**glioma, meningioma
 
 Both models are trained with default hyperparameters first, then tuned with a small grid search on a validation set, retrained and compared on the same test set.
 
-> Academic machine learning experiment only – not a medical diagnostic tool.
 
-**Open the notebook in Google Colab:** https://colab.research.google.com/github/pantelis-dnpgl/ITC3154-Final-Project/blob/main/ITC3154_Final_Pantelis_Donoupoglou.ipynb
+**Google Colab notebook:** https://colab.research.google.com/github/pantelis-dnpgl/ITC3154-Final-Project/blob/main/ITC3154_Final_Pantelis_Donoupoglou.ipynb
 
 ## Repository contents
 
@@ -20,20 +20,20 @@ Both models are trained with default hyperparameters first, then tuned with a sm
 |---|---|
 | `ITC3154_Final_Pantelis_Donoupoglou.ipynb` | The complete notebook with all code and outputs (Tasks 1–5) |
 | `ITC3154_Final_Report_Pantelis_Donoupoglou.pdf` | The project report |
-| `figures/` | All figures produced by the notebook (used in the report) |
+| `figures/` | All figures produced by the notebook  |
 | `results/` | Metrics of every model (`metrics_*.json`, `summary.csv`), tuning results (`*_grid.csv`) and the train/validation/test split (`split.csv`) |
 | `requirements.txt` | Python packages |
 
 ## Dataset
 
-[Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar (Kaggle). The version used has 7,200 JPEG images in `Training/` and `Testing/` folders with one sub-folder per class. The dataset is **not** included in the repository; the notebook downloads it.
+[Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar (Kaggle). The version used has 7,200 JPEG images in `Training/` and `Testing/` folders with one sub-folder per class. The dataset is **not** included in the repository. Τhe notebook downloads it.
 
 ## How to run
 
 **Google Colab (recommended)**
 1. Open the notebook in Colab with the link above (or File → Open notebook → GitHub, or upload the `.ipynb`).
 2. Runtime → Change runtime type → **GPU**.
-3. Runtime → Run all. The setup cell downloads the dataset with `kagglehub` (if Kaggle asks for a login, add your Kaggle credentials or upload the dataset folder and set `DATA_DIR`).
+3. Runtime → Run all. The setup cell downloads the dataset with 'kagglehub'.
 
 **Locally**
 ```bash
@@ -69,4 +69,3 @@ Best settings: CNN – learning rate 0.0003, dropout 0.3, no augmentation. ResNe
 ## Notes
 - Duplicates were removed **before** splitting: 1,056 of the 1,600 original test images had a copy in the original training folder, so the original split would leak test images into training.
 - The results in the notebook were produced on a CPU. Because training is slow on a CPU, the notebook was executed in order in several sessions (the setup cells were re-run at the start of each session, so the execution counters restart). Re-running on a GPU can give slightly different numbers.
-- Generative AI (Claude, Anthropic) was used as an assistant, as allowed by the course policy (see the report).
